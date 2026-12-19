@@ -22,4 +22,5 @@ const uploadCloudinary = async  (localfilepath) => {
         return null;
     }
 }
-    
+
+export {uploadCloudinary}
