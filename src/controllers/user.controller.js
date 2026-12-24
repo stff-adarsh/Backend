@@ -20,22 +20,22 @@ const registerUser= asynchandler(async(req,res) => {
         throw new ApiError(400,"All fields are required")
     }
 
-    const UserExisted = User.findOne = ({
+    const UserExisted = await User.findOne ({
         $or : [{username},{email}]
     })
 
-    if(userExisted){
+    if(UserExisted){
         throw new ApiError(409,"User with username and email already existed")
     }
 
     const avatarLocalPath = req.files?.avatar[0]?.path;
-    const CoverImageLocalPath = req.files?.coverImage[0]?.path;
+    const CoverImageLocalPath = req.files?.coverimage[0]?.path;
 
     if(!avatarLocalPath){
         throw new ApiError(400,"avatar image is required")
     }
 
-    const avatar= await uploadCloudinary(avatarLocalpath)
+    const avatar= await uploadCloudinary(avatarLocalPath)
     const Cover= await uploadCloudinary(CoverImageLocalPath)
 
     const user = await User.create({
@@ -52,12 +52,12 @@ const registerUser= asynchandler(async(req,res) => {
     )
 
     if(!createdUser){
-        throw new ApiError(500,"something went wrong while regiostering the user")
+        throw new ApiError(500,"something went wrong while registering the user")
     }
 
     return res.status(201).json(
         new ApiResponse(200, createdUser , "User registered Successfully")
-    )
+    );
 
 
 })
